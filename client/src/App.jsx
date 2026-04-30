@@ -5,15 +5,25 @@ import './App.css'
 import { useEffect, useState } from "react";
 
 function App() {
-  const [message, setMessage] = useState("");
+  const [question, setQuestion] = useState("");
 
-  useEffect(() => {
-    fetch("http://localhost:3000").then((res) => res.text()).then((data) => setMessage(data));
-  }, []);
+  const getQuestion = async () => {
+    const res = await fetch("http://localhost:3000/questions/generate", {
+      method: "POST"
+    });
+    const data = await res.json();
+    setQuestion(data.question);
+  };
 
   return (
     <div>
-      <h1>AI Interview Coach</h1>
+      <h1>
+        AI Interview Coach
+      </h1>
+      <button onClick={getQuestion}>
+        Generate Question
+      </button>
+      <p>{question}</p>
     </div>
   );
 }
